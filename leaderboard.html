@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta name="build" content="Build 16 Dec 12:25"><meta charset="utf-8"><style id="qw-theme">:root {
+<html lang="en"><head><meta name="build" content="Build 16 Dec 12:50"><meta charset="utf-8"><style id="qw-theme">:root {
   --contextual-navbar-foreground-color: #000000 !important;
   --connection-foreground-color: #FFFFFF !important;
   --automation-foreground-color: #FFFFFF !important;
@@ -1278,7 +1278,7 @@ function runKinds(x,holes1){ const k=holes1.map(h=>{const i=h-1, d=+x.hs[i]-(x.p
 function popRun(x,runH){ const rk=runKinds(x,runH.map(h=>h+1)); const hs=runH.map(h=>ord(h+1)); const j=a=>a.length===2?a.join(" and "):a.slice(0,-1).join(", ")+" and "+a[a.length-1];
   if(rk.all) return `Birdies on the ${j(hs)}`; const cap=s=>s[0].toUpperCase()+s.slice(1); return `${cap(rk.list.join(", "))} on the ${j(hs)}`; }
 
-const TV_BUILD="Build 16 Dec 12:25";
+const TV_BUILD="Build 16 Dec 12:50";
 /* feed clean-up: a "0" hole score means nothing entered yet; ignore it and rebuild the round/total figures */
 (function(){ if(typeof window==='undefined'||typeof window.fetch!=='function'||window.__FIX0) return; window.__FIX0=true; const F=window.fetch.bind(window);
  const PARS={"MLC":[4,3,4,4,4,3,4,4,4,4,5,3,4,4,5,3,4,5],"MRM":[5,4,4,3,4,4,4,4,3,5,3,4,4,5,3,4,4,4],"MLB":[5,4,4,3,4,4,4,4,4,3,4,4,4,5,3,4,5,3]};
@@ -1419,7 +1419,7 @@ function build(s){
   let R=1; for(let r=ROUNDS;r>=1;r--){ if(E.some(p=>(p[`hole_scores_R${r}`]||"").replace(/[,\s]/g,""))){R=r;break;} }
   if(R>=2&&R<ROUNDS&&E.some(p=>p[`match_R${R+1}`])) R=R+1;   /* next round's draw is in the feed: switch to it */
   const K=k=>`${k}_R${R}`;
-  const P=E.filter(p=>p[K("match")]).map(p=>{
+  const P=E.filter(p=>p[K("match")]&&!/^(RTD|WD|DQ|NS|DNS|DSQ)$/i.test(String(p.vspar||"").trim())).map(p=>{   /* retired / withdrawn players are not on course (16 Dec) */
     const hs=(p[K("hole_scores")]||"").split(",").slice(0,18).map(v=>v.trim()), n=hs.filter(v=>v).length;
     const C=COURSES[p[K("course_code")]||""]||null;
     return {id:p.member_no||p.playing_name,name:p.playing_name,nat:p.nationality||"",tot:num(p.vspar),rd:n?num(p[K("vspar")]):NaN,n,
