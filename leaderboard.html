@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta name="build" content="Build 16 Dec 11:10"><meta charset="utf-8"><style id="qw-theme">:root {
+<html lang="en"><head><meta name="build" content="Build 16 Dec 11:30"><meta charset="utf-8"><style id="qw-theme">:root {
   --contextual-navbar-foreground-color: #000000 !important;
   --connection-foreground-color: #FFFFFF !important;
   --automation-foreground-color: #FFFFFF !important;
@@ -1168,8 +1168,34 @@ html,body{background:#000!important}
 #t12 .c.gold{border-top-color:#FFF203!important}#t12 .tt{color:#fff}#t12 .tt.u{color:#FF5A5A!important}#t12 .stc b{color:#fff}
 
 /* NZ Open: Archivo everywhere on the TV page (16 Dec 11:05) */
-html,body,#stage,#stage *:not(.pill):not(svg):not(path){font-family:"Archivo","Segoe UI",Arial,sans-serif!important}
-#stage h1,#stage h2,#stage h3,#stage b,#stage .rk,#stage .tp,#stage .th,#stage .nzst,#stage .lab,#stage .hlb,#pop .al,#pop .nm,#pop .shot,#t12 .nm,#t12 .tt,#t12 .pos,#champ .chn,#champ .chk{font-family:"Archivo Black","Archivo",Arial,sans-serif!important;font-weight:400!important}
+html,body,#stage,#stage :where(*:not(.pill):not(svg):not(path)){font-family:"Archivo","Segoe UI",Arial,sans-serif!important}   /* :where keeps this rule weak so the Archivo Black rule below wins */
+#stage h1,#stage h2,#stage h3,#stage b,#stage .rk,#lbr .row .pl b,#lbr .row .rk,#lbr .row .tp,#lbr .row .th,#lbr .row.hd,#stage .tp,#stage .th,#stage .nzst,#stage .lab,#stage .hlb,#pop .al,#pop .nm,#pop .shot,#t12 .nm,#t12 .tt,#t12 .pos,#champ .chn,#champ .chk{font-family:"Archivo Black","Archivo",Arial,sans-serif!important;font-weight:400!important}
+
+/* ===== Now Approaching takeover ===== */
+#nzap{position:absolute;left:34px;right:38px;top:216px;height:746px;z-index:40;display:none;opacity:0;transition:opacity .5s;background:#000;border:6px solid #FFF203;border-radius:30px;box-sizing:border-box;flex-direction:column;overflow:hidden}
+#nzap.on{display:flex}#nzap.vis{opacity:1}
+#nzap .aptop{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:22px 40px;background:#FFF203;color:#000}
+#nzap .aptop b{font-size:64px;letter-spacing:2px;white-space:nowrap}#nzap .aptop span{font-size:32px;white-space:nowrap}
+#nzap .apcards{flex:1;min-height:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:34px;padding:30px 40px}
+#nzap .apcards.n3{grid-template-columns:repeat(3,minmax(0,1fr));gap:26px;padding:30px 34px}
+#nzap .apc{min-height:0;overflow:hidden;background:#111;border-radius:20px;display:flex;flex-direction:column;justify-content:flex-start;padding:26px 32px}
+#nzap .appro{display:grid;grid-template-columns:200px minmax(0,1fr);gap:28px;align-items:center}
+#nzap .n3 .apc{padding:24px 22px 26px}#nzap .n3 .appro{grid-template-columns:1fr;justify-items:center;text-align:center;gap:14px}
+#nzap .apph{position:relative;width:200px;height:200px;border-radius:50%;border:6px solid #FFF203;overflow:hidden;background:#333;color:#FFF203;display:flex;align-items:center;justify-content:center;font-size:60px;box-sizing:border-box}
+#nzap .n3 .apph{width:140px;height:140px;font-size:44px}
+#nzap .apph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 15%;background:#fff}
+#nzap .apnm{font-size:50px;line-height:1.05;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#fff}
+#nzap .n3 .apnm{font-size:42px}
+#nzap .apnt{font-size:28px;color:#ccc;margin-top:4px}
+#nzap .aptot{font-size:84px;line-height:1;margin-top:10px;color:#fff}#nzap .n3 .aptot{font-size:70px;margin-top:6px}
+#nzap .appos{font-size:30px;color:#FFF203;margin-top:6px}
+#nzap .apam{margin-top:auto;padding-top:26px;border-top:3px solid #333}#nzap .n3 .apam{padding-top:16px;text-align:center}
+#nzap .aprow{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;gap:20px}
+#nzap .aptt{font-size:50px;color:#FFF203}
+#nzap .aptl{margin-top:10px;font-size:22px;letter-spacing:2px;color:#FFF203}#nzap .n3 .aptl{font-size:34px;letter-spacing:1px;margin-top:6px}
+/* ===== bold everywhere on the TV page (16 Dec 11:30) ===== */
+html body #stage,html body #stage *{font-family:"Archivo Black","Arial Black",Arial,sans-serif!important;font-weight:400!important}
+html body #stage .tick .tr .hla{opacity:.85}
 </style></head><body>
 <div id="stage">
  <div class="top"><img class="logo" src="https://ocs-aus.sgp1.cdn.digitaloceanspaces.com/pgaaus/logos/2025/1058/1058.jpg" alt="" onerror="this.remove()"><h1 id="title">NZ Open</h1><span class="rd" id="rd">Round 1</span><span class="sp"></span><span class="fwarn" id="fwarn" style="display:none"></span><div class="clk" id="clk"></div></div>
@@ -1177,7 +1203,7 @@ html,body,#stage,#stage *:not(.pill):not(svg):not(path){font-family:"Archivo","S
   <div class="lb"><div class="lbh"><h2>Leaderboard</h2></div><div id="lbr"></div><div id="t12"></div><div id="champ"></div><div id="pop"></div></div>
   <div class="side"><div class="leader" id="leader"></div><div class="rot" id="rot"><div class="app" id="app"></div><div class="panel" id="panel"></div></div></div>
  </div>
- <div id="nzhead"></div><div id="nzbox"></div><div id="nzhl"></div><div id="nzspon"></div>
+ <div id="nzhead"></div><div id="nzap"></div><div id="nzbox"></div><div id="nzhl"></div><div id="nzspon"></div>
  <div class="tick"><span class="lab" id="tklab">Live highlights</span><div class="tw"><div class="tr" id="tick"></div></div></div>
 </div>
 <script>
@@ -1240,7 +1266,7 @@ function runKinds(x,holes1){ const k=holes1.map(h=>{const i=h-1, d=+x.hs[i]-(x.p
 function popRun(x,runH){ const rk=runKinds(x,runH.map(h=>h+1)); const hs=runH.map(h=>ord(h+1)); const j=a=>a.length===2?a.join(" and "):a.slice(0,-1).join(", ")+" and "+a[a.length-1];
   if(rk.all) return `Birdies on the ${j(hs)}`; const cap=s=>s[0].toUpperCase()+s.slice(1); return `${cap(rk.list.join(", "))} on the ${j(hs)}`; }
 
-const TV_BUILD="Build 16 Dec 11:10";
+const TV_BUILD="Build 16 Dec 11:30";
 /* feed clean-up: a "0" hole score means nothing entered yet; ignore it and rebuild the round/total figures */
 (function(){ if(typeof window==='undefined'||typeof window.fetch!=='function'||window.__FIX0) return; window.__FIX0=true; const F=window.fetch.bind(window);
  const PARS={"MLC":[4,3,4,4,4,3,4,4,4,4,5,3,4,4,5,3,4,5],"MRM":[5,4,4,3,4,4,4,4,3,5,3,4,4,5,3,4,4,4],"MLB":[5,4,4,3,4,4,4,4,4,3,4,4,4,5,3,4,5,3]};
@@ -1478,7 +1504,7 @@ function drawLB(){ // builds every page into one track; scroll() moves between t
 let PAGE_H=720;                 // 12 rows x 60px
 const SCROLL_SEC=3;               // scroll time between pages
 function setMarker(){ return; if(!DATA||!DATA.pgRange) return; const r=DATA.pgRange[PAGE]||[0,0]; document.getElementById("pg").textContent=`Page ${PAGE+1} of ${PAGES_N} · ${r[0]}–${r[1]}`; }
-function nextPage(){ if(!DATA||POP_ON||T12_ON) return; { const ce=document.getElementById("champ"); if(ce&&/\bvis\b/.test(ce.className||"")){ if(!CHAMP_SHOWN) CHAMP_SHOWN=Date.now(); if(Date.now()-CHAMP_SHOWN<30000) return; ce.classList.remove("vis"); CHAMP_SHOWN=0; return; } } const trk=document.getElementById("trk"), vp=document.getElementById("vp");
+function nextPage(){ if(!DATA||POP_ON||T12_ON||AP_ON) return; { const ce=document.getElementById("champ"); if(ce&&/\bvis\b/.test(ce.className||"")){ if(!CHAMP_SHOWN) CHAMP_SHOWN=Date.now(); if(Date.now()-CHAMP_SHOWN<30000) return; ce.classList.remove("vis"); CHAMP_SHOWN=0; return; } } const trk=document.getElementById("trk"), vp=document.getElementById("vp");
   if(PAGE+1<PAGES_N){ PAGE++; trk.style.transition=`transform ${SCROLL_SEC}s ease-in-out`; trk.style.transform=`translateY(${-PAGE*PAGE_H}px)`; setTimeout(setMarker,SCROLL_SEC*1000); }
   else { // last page: fade back to the top
     vp.style.transition="opacity .6s"; vp.style.opacity="0";
@@ -2094,4 +2120,38 @@ function nzInit(){ const im=k=>`<img src="${NZ_IMG[k]}" alt="">`; document.getEl
 setTimeout(nzCycle,NZ_CFG.comboSec*1000); setInterval(()=>{ if(NZ_MODE==="combo") nzDraw(); },5000);
 
 nzInit();
+
+/* ===== NZ Open "Now Approaching" takeover (16 Dec 2026) =====
+   Covers the table + right-hand boxes when a new group reaches the approach hole
+   (9th on Remarkables in Rounds 1–2, 18th in Rounds 3–4). 12 s normally, 20 s for the
+   last 3 groups of Rounds 3–4 or any group with a top-5 pro. At most once per group,
+   no more than every 2 minutes, waits for pop-ups / Top players / champion card. */
+const AP_CFG={sec:12, bigSec:20, gapSec:120, lastGroups:3, topN:5};
+let AP_ON=false, AP_LAST=0, AP_SEEN=new Set(), AP_Q=[], AP_BASE=null;
+function apTeamOf(id){ const T=(DATA&&DATA.teams)||[]; return T.find(t=>String(t.id)===String(id))||null; }
+function apCheck(){ if(!DATA) return; const A=nzApproach(); const key=A&&A.g?`${DATA.R}|${A.g.m}`:null;
+  if(AP_BASE===null){ AP_BASE=key||""; if(key) AP_SEEN.add(key); return; }   /* page load: don't replay the group already there */
+  if(key&&!AP_SEEN.has(key)){ AP_SEEN.add(key); AP_Q.push({key,A}); }
+  apRun(); }
+function apRun(){ if(AP_ON||!AP_Q.length) return;
+  if(POP_ON||T12_ON||(document.getElementById("champ")||{}).className&&/\bvis\b/.test(document.getElementById("champ").className)) { setTimeout(apRun,2000); return; }
+  const wait=AP_LAST+AP_CFG.gapSec*1000-Date.now(); if(wait>0){ setTimeout(apRun,wait+200); return; }
+  const {A}=AP_Q.shift(); apShow(A); }
+function apShow(A){ const el=document.getElementById("nzap"); if(!el||!A||!A.g) return;
+  const pros=A.g.g.filter(p=>!p.team).slice(0,3); if(!pros.length) return;
+  const n=pros.length;
+  const R=DATA.R, L=DATA.L||[], ranks=Object.fromEntries(L.map((x,i)=>[x.id,i+1]));
+  const groups=Object.keys(DATA.groups||{}).map(Number).sort((a,b)=>a-b), late=R>=3&&groups.indexOf(+A.g.m)>=groups.length-AP_CFG.lastGroups;
+  const big=late||pros.some(p=>(ranks[p.id]||99)<=AP_CFG.topN);
+  const ini=s=>String(s||"").split(/\s+/).filter(Boolean).slice(0,2).map(w=>w[0]).join("").toUpperCase();
+  const card=p=>{ const src=PHOTOS_EMB[String(p.id)]||"", Lp=L.find(y=>y.id===p.id)||p, pa=String(PARTN[p.id]||"").replace(/\s*\((?:a|[A-Z]{3})\)/gi,"").trim(), tm=pa?apTeamOf(p.id):null;
+    const am=pa?(n===3?`<div class=apam><div class=apnm>${esc(pa)}</div><div class=aptl>TEAM ${tm?fmt(tm.tot):"–"}${tm&&tm.pos?` · POS ${esc(tm.pos)}`:""}</div></div>`
+                       :`<div class=apam><div class=aprow><div class=apnm>${esc(pa)}</div><div class=aptt>${tm?fmt(tm.tot):"–"}</div></div><div class=aptl>TEAM${tm&&tm.pos?` · POS ${esc(tm.pos)}`:""}</div></div>`):"";
+    return `<div class=apc><div class=appro><div class=apph>${esc(ini(p.name))}${src?`<img src="${esc(src)}" alt="" onerror="this.remove()">`:""}</div><div><div class=apnm>${esc(p.name)}</div><div class=apnt>(${esc(p.nat)})</div><div class=aptot>${fmt(Lp.tot)}</div><div class=appos>${esc(Lp.pos||"")}</div></div></div>${am}</div>`; };
+  el.innerHTML=`<div class=aptop><b>NOW APPROACHING THE ${ordH(A.hole).toUpperCase()}${A.course?` · ${esc(A.course.toUpperCase())}`:""}</b><span>Group ${esc(A.g.m)} · Par ${A.par}${A.len?` · ${A.len}m`:""}</span></div><div class="apcards${n===3?" n3":""}">${pros.map(card).join("")}</div>`;
+  AP_ON=true; AP_LAST=Date.now(); el.className="on"; requestAnimationFrame(()=>el.classList.add("vis"));
+  setTimeout(()=>{ el.classList.remove("vis"); setTimeout(()=>{ el.className=""; el.innerHTML=""; AP_ON=false; apRun(); },600); },(big?AP_CFG.bigSec:AP_CFG.sec)*1000); }
+if(/[?&]approach\b/.test(location.search)){ const _w=setInterval(()=>{ if(DATA){ clearInterval(_w); const A=nzApproach(); if(A&&A.g) apShow(A); } },500); }   /* leaderboard.html?approach shows it straight away for testing */
+
+setInterval(()=>{ try{ apCheck(); }catch(e){} },5000);
 </script></body></html>
