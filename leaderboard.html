@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta name="build" content="Build 16 Dec 12:10"><meta charset="utf-8"><style id="qw-theme">:root {
+<html lang="en"><head><meta name="build" content="Build 16 Dec 12:20"><meta charset="utf-8"><style id="qw-theme">:root {
   --contextual-navbar-foreground-color: #000000 !important;
   --connection-foreground-color: #FFFFFF !important;
   --automation-foreground-color: #FFFFFF !important;
@@ -1276,7 +1276,7 @@ function runKinds(x,holes1){ const k=holes1.map(h=>{const i=h-1, d=+x.hs[i]-(x.p
 function popRun(x,runH){ const rk=runKinds(x,runH.map(h=>h+1)); const hs=runH.map(h=>ord(h+1)); const j=a=>a.length===2?a.join(" and "):a.slice(0,-1).join(", ")+" and "+a[a.length-1];
   if(rk.all) return `Birdies on the ${j(hs)}`; const cap=s=>s[0].toUpperCase()+s.slice(1); return `${cap(rk.list.join(", "))} on the ${j(hs)}`; }
 
-const TV_BUILD="Build 16 Dec 12:10";
+const TV_BUILD="Build 16 Dec 12:20";
 /* feed clean-up: a "0" hole score means nothing entered yet; ignore it and rebuild the round/total figures */
 (function(){ if(typeof window==='undefined'||typeof window.fetch!=='function'||window.__FIX0) return; window.__FIX0=true; const F=window.fetch.bind(window);
  const PARS={"MLC":[4,3,4,4,4,3,4,4,4,4,5,3,4,4,5,3,4,5],"MRM":[5,4,4,3,4,4,4,4,3,5,3,4,4,5,3,4,4,4],"MLB":[5,4,4,3,4,4,4,4,4,3,4,4,4,5,3,4,5,3]};
@@ -1669,7 +1669,7 @@ function drawR3(){ const el=document.getElementById("app"); const nt=nextTee();
     const src=PHOTOS_EMB[String(x.id)]||""; return `<div class="lr lr2"><span class=nav>${esc(initials(x.name))}${src?`<img src="${esc(src)}" alt="" onerror="this.remove()">`:""}</span><span class=ln2>${esc(x.name)}<i>${esc(x.nat)}</i>${tag}${pa?`<small class=pa3>${esc(String(pa).replace(/\s*\(a\)\s*$/i,""))} (a)</small>`:""}</span>${x.team?`<span class=lp></span><span class=lt2 style="font-size:16px;color:#00305E">Team</span>`:`<span class=lp>${esc(L?L.pos:"")}</span><span class="lt2 ${cls(x.tot)}">${fmt(x.tot)}</span>`}</div>`;};
   const box=(num,title,bar,grp,g,s18)=>`<div class="pbx eq lst"><div class=pbh><span class=apn>${num}</span><b>${bar||title}</b><small>${grp}</small></div>${g&&g.length?`<div class="lrs n${Math.min(g.length,4)}">${g.map(x=>lrow(x,s18)).join("")}</div>`:`<div class=apnone>No group on the 18th right now</div>`}</div>`;
   const est=f=>"";
-  const app=box(18,"Approaching the 18th",a?"On the green":"",a?`Group ${esc(a.m)}${est(a.f)}`:`Par ${C.par[17]} · ${C.len[17]}m`,a?a.g:null,true);
+  const app=box(18,"Now Approaching",a?"On the green":"",a?`Group ${esc(a.m)}${est(a.f)}`:`Par ${C.par[17]} · ${C.len[17]}m`,a?a.g:null,true);
   /* one box at a time: next group on the tee; once everyone has teed off, the group approaching the 18th */
   { const _h=nt?tee:app; if(el.dataset.sig!==_h){ el.innerHTML=_h; el.dataset.sig=_h; } } el.dataset.r3=nt?"tee":"hot";   /* 13 Dec 17:35: no rebuild (photo flash) when nothing changed */
 }
@@ -2120,7 +2120,7 @@ function nzDraw(){ const el=document.getElementById("nzbox"); if(!el||!DATA) ret
       `<div class=nzsc>${sb("TO PAR",fmt(best))}${tie?"":(started(x)?sb("TODAY",isNaN(x.rd)?"–":fmt(x.rd))+sb("THRU",x.thru==="F"?"F":esc(x.thru)):sb("TEE TIME",ap(x.thru)))}</div></div>`; }
   else top=`<div class=nzlt><div class=nzst>Leader</div><div class=nzwait>Waiting for scores</div></div>`;
   const A=nzApproach();
-  const bot=`<div class=nzab><div class=nzst>Approaching the ${A?ordH(A.hole):"18th"}${A&&A.course?` · ${A.course}`:""}</div><div class=nzhole>${A&&A.g?`Group ${esc(A.g.m)} · `:""}${A?`Par ${A.par}${A.len?` · ${A.len}m`:""}`:""}</div>`+
+  const bot=`<div class=nzab><div class=nzst>Now Approaching</div><div class=nzhole>${A&&A.g?`Group ${esc(A.g.m)} · `:""}${A?`Par ${A.par}${A.len?` · ${A.len}m`:""}`:""}</div>`+
     (A&&A.g?`<div class=nzap>${A.g.g.slice(0,3).map(p=>`<div class=nzar><b>${esc(p.name)}</b><span>${p.team?"":esc(p.thru==="F"?"F":p.thru)}</span><span class="t ${p.team?"":cls(p.tot)}">${p.team?"Team":fmt(p.tot)}</span></div>`).join("")}</div>`
              :`<div class=nzwait>No group approaching right now</div>`)+`</div>`;
   const html=top+bot; if(el.dataset.sig!==html){ el.innerHTML=html; el.dataset.sig=html; } }
