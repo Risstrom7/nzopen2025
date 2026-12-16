@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta name="build" content="Build 16 Dec 11:45"><meta charset="utf-8"><style id="qw-theme">:root {
+<html lang="en"><head><meta name="build" content="Build 16 Dec 12:05"><meta charset="utf-8"><style id="qw-theme">:root {
   --contextual-navbar-foreground-color: #000000 !important;
   --connection-foreground-color: #FFFFFF !important;
   --automation-foreground-color: #FFFFFF !important;
@@ -1197,6 +1197,13 @@ html,body,#stage,#stage :where(*:not(.pill):not(svg):not(path)){font-family:"Arc
 /* ===== bold everywhere on the TV page (16 Dec 11:30) ===== */
 html body #stage,html body #stage *{font-family:"Archivo Black","Arial Black",Arial,sans-serif!important;font-weight:400!important}
 html body #stage .tick .tr .hla{opacity:.85}
+
+/* promo + tagline as one unit (16 Dec 12:00): the separate tagline element is no longer used */
+#nzhl{display:none!important}
+#nzbox[data-mode=promo]{height:746px!important;top:216px;gap:0!important;justify-content:flex-start}
+#nzbox[data-mode=promo]>.nzpromo{flex:0 0 auto!important;width:100%!important;height:auto!important;aspect-ratio:408/520;max-height:none!important}
+#nzbox[data-mode=promo]>.nztag{flex:0 0 auto;width:100%;margin-top:24px;border:0!important;background:none!important}
+#nzbox .nztag img{display:block;width:100%;height:auto}
 </style></head><body>
 <div id="stage">
  <div class="top"><img class="logo" src="https://ocs-aus.sgp1.cdn.digitaloceanspaces.com/pgaaus/logos/2025/1058/1058.jpg" alt="" onerror="this.remove()"><h1 id="title">NZ Open</h1><span class="rd" id="rd">Round 1</span><span class="sp"></span><span class="fwarn" id="fwarn" style="display:none"></span><div class="clk" id="clk"></div></div>
@@ -1267,7 +1274,7 @@ function runKinds(x,holes1){ const k=holes1.map(h=>{const i=h-1, d=+x.hs[i]-(x.p
 function popRun(x,runH){ const rk=runKinds(x,runH.map(h=>h+1)); const hs=runH.map(h=>ord(h+1)); const j=a=>a.length===2?a.join(" and "):a.slice(0,-1).join(", ")+" and "+a[a.length-1];
   if(rk.all) return `Birdies on the ${j(hs)}`; const cap=s=>s[0].toUpperCase()+s.slice(1); return `${cap(rk.list.join(", "))} on the ${j(hs)}`; }
 
-const TV_BUILD="Build 16 Dec 11:45";
+const TV_BUILD="Build 16 Dec 12:05";
 /* feed clean-up: a "0" hole score means nothing entered yet; ignore it and rebuild the round/total figures */
 (function(){ if(typeof window==='undefined'||typeof window.fetch!=='function'||window.__FIX0) return; window.__FIX0=true; const F=window.fetch.bind(window);
  const PARS={"MLC":[4,3,4,4,4,3,4,4,4,4,5,3,4,4,5,3,4,5],"MRM":[5,4,4,3,4,4,4,4,3,5,3,4,4,5,3,4,4,4],"MLB":[5,4,4,3,4,4,4,4,4,3,4,4,4,5,3,4,5,3]};
@@ -2095,7 +2102,7 @@ function nzApproach(){ if(!DATA) return null; const R=DATA.R, two=R<=2;
   return {hole, course:two?"Remarkables":"", par:C.par[hole-1], len:(C.len||[])[hole-1], g}; }
 function nzDraw(){ const el=document.getElementById("nzbox"); if(!el||!DATA) return;
   document.getElementById("stage").classList.toggle("nzcombo",NZ_MODE!=="promo");
-  if(NZ_MODE==="promo"){ if(el.dataset.mode!=="promo"){ el.dataset.mode="promo"; el.innerHTML=`<div class=nzpromo></div>`; } return; }
+  if(NZ_MODE==="promo"){ if(el.dataset.mode!=="promo"){ el.dataset.mode="promo"; el.innerHTML=`<div class=nzpromo></div><div class=nztag><img src="${NZ_IMG.tag}" alt="Where Drive shapes Legacy"></div>`;   /* promo and tagline always shown together */ } return; }
   el.dataset.mode="combo";
   const L=DATA.L||[], best=L.length?L[0].tot:NaN, ld=L.filter(x=>x.tot===best), x=ld[0];
   const ini=n=>String(n||"").split(/\s+/).filter(Boolean).slice(0,2).map(w=>w[0]).join("").toUpperCase();
@@ -2149,7 +2156,7 @@ function apShow(A){ const el=document.getElementById("nzap"); if(!el||!A||!A.g) 
     const am=pa?(n===3?`<div class=apam><div class=apnm>${esc(pa)}</div><div class=aptl>TEAM ${tm?fmt(tm.tot):"–"}${tm&&tm.pos?` · POS ${esc(tm.pos)}`:""}</div></div>`
                        :`<div class=apam><div class=aprow><div class=apnm>${esc(pa)}</div><div class=aptt>${tm?fmt(tm.tot):"–"}</div></div><div class=aptl>TEAM${tm&&tm.pos?` · POS ${esc(tm.pos)}`:""}</div></div>`):"";
     return `<div class=apc><div class=appro><div class=apph>${esc(ini(p.name))}${src?`<img src="${esc(src)}" alt="" onerror="this.remove()">`:""}</div><div><div class=apnm>${esc(p.name)}</div><div class=apnt>(${esc(p.nat)})</div><div class=aptot>${fmt(Lp.tot)}</div><div class=appos>${esc(Lp.pos||"")}</div></div></div>${am}</div>`; };
-  el.innerHTML=`<div class=aptop><b>NOW APPROACHING THE ${ordH(A.hole).toUpperCase()}${A.course?` · ${esc(A.course.toUpperCase())}`:""}</b><span>Group ${esc(A.g.m)} · Par ${A.par}${A.len?` · ${A.len}m`:""}</span></div><div class="apcards${n===3?" n3":""}">${pros.map(card).join("")}</div>`;
+  el.innerHTML=`<div class=aptop><b>NOW APPROACHING</b><span>Group ${esc(A.g.m)} · Par ${A.par}${A.len?` · ${A.len}m`:""}</span></div><div class="apcards${n===3?" n3":""}">${pros.map(card).join("")}</div>`;
   AP_ON=true; AP_LAST=Date.now(); el.className="on"; requestAnimationFrame(()=>el.classList.add("vis"));
   setTimeout(()=>{ el.classList.remove("vis"); setTimeout(()=>{ el.className=""; el.innerHTML=""; AP_ON=false; apRun(); },600); },(big?AP_CFG.bigSec:AP_CFG.sec)*1000); }
 if(/[?&]approach\b/.test(location.search)){ const _w=setInterval(()=>{ if(DATA){ clearInterval(_w); const A=nzApproach(); if(A&&A.g) apShow(A); } },500); }   /* leaderboard.html?approach shows it straight away for testing */
